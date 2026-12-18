@@ -25,7 +25,7 @@ That pipeline is responsible for:
 - generating social cards and editorial reports
 - generating RSS and sitemap files when `SITE_URL` is present
 
-The project targets Node.js 24.x LTS (currently 24.24.0) and uses npm scripts as the execution layer for build, watch, preview, normalization, and editorial checks. `.nvmrc` and `.node-version` select the expected runtime locally, and GitHub Actions reads `.node-version` directly. Keep both version files and the minimum version in `package.json` aligned when updating Node.
+The project targets Node.js 26.x LTS (currently 26.15.1) and uses npm scripts as the execution layer for build, watch, preview, normalization, and editorial checks. `.nvmrc` and `.node-version` select the expected runtime locally, and GitHub Actions reads `.node-version` directly. Keep both version files and the minimum version in `package.json` aligned when updating Node.
 
 Dependabot checks npm dependencies and GitHub Actions monthly, grouping compatible npm updates into one pull request. Node runtime pins still need to be reviewed separately.
 
