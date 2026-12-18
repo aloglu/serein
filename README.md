@@ -25,7 +25,7 @@ That pipeline is responsible for:
 - generating social cards and editorial reports
 - generating RSS and sitemap files when `SITE_URL` is present
 
-The project targets Node.js 26.x LTS (currently 26.15.1) and uses npm scripts as the execution layer for build, watch, preview, normalization, and editorial checks. `.nvmrc` and `.node-version` select the expected runtime locally, and GitHub Actions reads `.node-version` directly. Keep both version files and the minimum version in `package.json` aligned when updating Node.
+The project targets Node.js 26.x LTS (currently 26.15.1) and uses npm scripts as the execution layer for build, watch, preview, normalization, and editorial checks. `.node-version` selects the expected runtime locally via `mise`, and GitHub Actions reads `.node-version` directly. Keep `.node-version` and the minimum version in `package.json` aligned when updating Node.
 
 Dependabot checks npm dependencies and GitHub Actions monthly, grouping compatible npm updates into one pull request. Node runtime pins still need to be reviewed separately.
 
@@ -98,7 +98,7 @@ GitHub Actions validates the site on pushes and pull requests. A separate schedu
 
 Production environments provide `SITE_URL` so canonical URLs, RSS, and the sitemap can be emitted with the correct domain.
 
-Cloudflare Pages can select Node from the checked-in `.node-version` or `.nvmrc`. If the project has a `NODE_VERSION` dashboard override, keep it aligned with these files or remove it so the repository controls the version.
+Cloudflare Pages selects Node from the checked-in `.node-version`. If the project has a `NODE_VERSION` dashboard override, keep it aligned with `.node-version` or remove it so the repository controls the version.
 
 ## License
 
