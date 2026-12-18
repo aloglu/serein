@@ -563,3 +563,14 @@ test("build output remains text-only and emits no audio player hooks or copied a
   const topLevelAssets = await readdir(assetsDir);
   assert.equal(topLevelAssets.includes("tts"), false);
 });
+
+test("built stylesheet hides stale dynamic pages until client-side date hydration finishes", { concurrency: false }, async () => {
+  await runBuild();
+
+  const cssPath = await findDistFile("assets", /^styles-[A-Z0-9]+\.css$/);
+  const css = await readFile(cssPath, "utf8");
+  assert.match(
+    css,
+    /html\.js:not\(\[data-dynamic-fallback-ready=(["']?)1\1\]\)\s+main\[data-dynamic-page=(["']?)1\2\]:not\(\[data-ready=(["']?)1\3\]\)\s*\{\s*visibility:\s*hidden;?\s*\}/
+  );
+});
