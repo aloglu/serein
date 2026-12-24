@@ -2,7 +2,8 @@ name: Publish and verify daily poem
 
 on:
   schedule:
-    # 00:00 Istanbul time (UTC+3) -> 21:00 UTC previous day
+    # 00:00 Istanbul time (UTC+3) -> 21:00 UTC previous day. GitHub often starts this hours late,
+    # so a timer outside GitHub starts the workflow on time. This schedule is the reserve.
     - cron: "0 21 * * *"
   workflow_dispatch:
 
@@ -25,4 +26,5 @@ jobs:
       - name: Trigger deploy and verify public poem
         env:
           CF_PAGES_DEPLOY_HOOK: ${{ secrets.CF_PAGES_DEPLOY_HOOK }}
+          SKIP_IF_CURRENT: ${{ github.event_name == 'schedule' }}
         run: node scripts/daily-deploy.mjs

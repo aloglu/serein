@@ -63,3 +63,17 @@ test('missing credentials or unavailable baseline do not trigger deployment', as
   await assert.rejects(h.run(), /Homepage returned HTTP 500/);
   assert.equal(h.calls.length, 1);
 });
+
+test('a scheduled run does nothing when the homepage already shows the poem of the day', async () => {
+  const h = scenario([page()], { skipIfCurrent: true });
+  assert.equal((await h.run()).buildId, 'old');
+  assert.equal(h.calls.filter(c => c.method === 'POST').length, 0);
+});
+
+test('a scheduled run still deploys when the date or the poem is old', async () => {
+  for (const old of [page('old', '2026-10-20'), page('old', '2026-10-21', '2026-10-20')]) {
+    const h = scenario([old, 200, page('new')], { skipIfCurrent: true });
+    assert.equal((await h.run()).buildId, 'new');
+    assert.equal(h.calls.filter(c => c.method === 'POST').length, 1);
+  }
+});

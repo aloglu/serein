@@ -94,7 +94,7 @@ The build system also supports date-controlled previews through `--as-of` and `S
 
 ## Deployment
 
-GitHub Actions validates the site on pushes and pull requests. A separate scheduled workflow triggers the Cloudflare Pages deploy hook at the publication rollover. It then waits for the public homepage to show a new build marker and the expected Istanbul publication date and poem date. An accepted hook alone does not count as success. This uses the existing `CF_PAGES_DEPLOY_HOOK` secret; no additional credentials are required.
+GitHub Actions validates the site on pushes and pull requests. A separate scheduled workflow triggers the Cloudflare Pages deploy hook at the publication rollover. It then waits for the public homepage to show a new build marker and the expected Istanbul publication date and poem date. An accepted hook alone does not count as success. A scheduled run stops early if the homepage already shows that day's poem; a run started by hand always deploys. This uses the existing `CF_PAGES_DEPLOY_HOOK` secret; no additional credentials are required.
 
 Production environments provide `SITE_URL` so canonical URLs, RSS, and the sitemap can be emitted with the correct domain.
 

@@ -27,6 +27,7 @@ export async function deployAndVerify({
   wait = sleep,
   now = () => new Date(),
   log = console.log,
+  skipIfCurrent = false,
   // Leave time for verification within the workflow's 65-minute limit.
   triggerDelays = [0, 60_000, 120_000, 300_000, 600_000, 900_000],
   verificationAttempts = 40,
@@ -46,6 +47,10 @@ export async function deployAndVerify({
 
   // An old site without a build marker is supported for the first deployment.
   const baseline = await readHomepage();
+  if (skipIfCurrent && baseline.renderedDate === expectedDate && baseline.poemDate === expectedDate) {
+    log(`The homepage already shows the ${expectedDate} poem; nothing to do.`);
+    return baseline;
+  }
   let accepted = false;
   for (const [index, delay] of triggerDelays.entries()) {
     if (delay) await wait(delay);
@@ -87,7 +92,10 @@ export async function deployAndVerify({
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    await deployAndVerify({ hookUrl: process.env.CF_PAGES_DEPLOY_HOOK });
+    await deployAndVerify({
+      hookUrl: process.env.CF_PAGES_DEPLOY_HOOK,
+      skipIfCurrent: process.env.SKIP_IF_CURRENT === "true"
+    });
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
